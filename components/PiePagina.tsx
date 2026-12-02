@@ -22,7 +22,7 @@ export default function PiePagina() {
         </div>
         <div>
           <p className="etiqueta mb-3">Con el apoyo de</p>
-          <p className="font-display text-2xl tracking-wider text-white">Energym <span className="text-neutral-600">|</span> <span className="text-amber-400">Línea Store</span></p>
+          <p className="font-display text-2xl tracking-wider text-white">Energy M <span className="text-neutral-600">|</span> <span className="text-amber-400">Línea Store</span></p>
         </div>
       </div>
       <p className="border-t border-carbon-800 py-4 text-center text-xs text-neutral-600">
