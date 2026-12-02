@@ -8,6 +8,7 @@ import { SELECT_PELEA } from "@/lib/consultas";
 import { cmAPies, edad, fechaCorta, record } from "@/lib/utils";
 import FotoPeleador from "@/components/FotoPeleador";
 import Redes from "@/components/Redes";
+import BotonSeguir from "@/components/BotonSeguir";
 
 type Params = Promise<{ id: string }>;
 
@@ -36,6 +37,13 @@ export default async function PerfilPeleador({ params }: { params: Params }) {
   if (!data) notFound();
   const p = data as Peleador;
   const div = divisionPorId(p.division);
+
+  const { data: { user } } = await supabase.auth.getUser();
+  const [{ count: seguidores }, { data: miSeguido }] = await Promise.all([
+    supabase.from("seguidos").select("peleador_id", { count: "exact", head: true }).eq("peleador_id", id),
+    user ? supabase.from("seguidos").select("peleador_id").eq("peleador_id", id).eq("user_id", user.id).maybeSingle() : Promise.resolve({ data: null }),
+  ]);
+  const siguiendo = user ? !!miSeguido : null;
 
   const { data: peleasData } = await supabase.from("peleas").select(SELECT_PELEA).or(`peleador_rojo_id.eq.${id},peleador_azul_id.eq.${id}`);
   const peleas = ((peleasData ?? []) as PeleaCompleta[]).sort((a, b) => new Date(b.evento!.fecha).getTime() - new Date(a.evento!.fecha).getTime());
@@ -72,7 +80,10 @@ export default async function PerfilPeleador({ params }: { params: Params }) {
               {(p.ciudad || p.pais) && <span className="flex items-center gap-2"><MapPin size={17} className="text-fuego-400" /> {[p.ciudad, p.pais].filter(Boolean).join(", ")}</span>}
               {p.gimnasio && <span className="flex items-center gap-2"><Dumbbell size={17} className="text-fuego-400" /> {p.gimnasio}</span>}
             </div>
-            <div className="mt-5"><Redes instagram={p.instagram} twitter={p.twitter} facebook={p.facebook} tam={22} /></div>
+            <div className="mt-6 flex flex-wrap items-center gap-6">
+              <BotonSeguir peleadorId={p.id} siguiendo={siguiendo} seguidores={seguidores ?? 0} grande />
+              <Redes instagram={p.instagram} twitter={p.twitter} facebook={p.facebook} tam={22} />
+            </div>
           </div>
           <div className="relative h-[420px] self-end md:h-[480px]">
             <FotoPeleador url={p.foto_url} nombre={p.nombre} className="h-full w-full" />

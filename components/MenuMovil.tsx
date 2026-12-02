@@ -11,7 +11,7 @@ export default function MenuMovil({
   const cerrar = () => setAbierto(false);
 
   return (
-    <div className="md:hidden">
+    <div className="lg:hidden">
       <button onClick={() => setAbierto(!abierto)} aria-label="Menú" className="p-2 text-white">
         {abierto ? <X size={28} /> : <Menu size={28} />}
       </button>
@@ -22,6 +22,11 @@ export default function MenuMovil({
               {e.texto}
             </Link>
           ))}
+          {conSesion && (
+            <Link href="/mis-peleadores" onClick={cerrar} className="block border-b border-carbon-800 py-3 font-display text-2xl uppercase tracking-wider text-fuego-400">
+              Mis peleadores
+            </Link>
+          )}
           <div className="mt-5 flex gap-3">
             {esAdmin && <Link href="/admin" onClick={cerrar} className="btn-fuego">Panel admin</Link>}
             {conSesion ? (

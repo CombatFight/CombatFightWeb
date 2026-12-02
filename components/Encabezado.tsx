@@ -2,13 +2,14 @@ import Link from "next/link";
 import { obtenerSesion } from "@/lib/auth";
 import MenuMovil from "./MenuMovil";
 import { cerrarSesion } from "@/lib/acciones-auth";
-import { LogOut, ShieldCheck, User } from "lucide-react";
+import { Heart, LogOut, ShieldCheck, User } from "lucide-react";
 
 export const ENLACES = [
   { href: "/", texto: "Inicio" },
   { href: "/peleadores", texto: "Peleadores" },
   { href: "/eventos", texto: "Eventos" },
   { href: "/rankings", texto: "Rankings" },
+  { href: "/pronosticos", texto: "Pronósticos" },
 ];
 
 export default async function Encabezado() {
@@ -26,7 +27,7 @@ export default async function Encabezado() {
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-7 md:flex">
+        <nav className="hidden items-center gap-6 lg:flex">
           {ENLACES.map((e) => (
             <Link key={e.href} href={e.href} className="font-display text-xl uppercase tracking-wider text-neutral-300 transition hover:text-fuego-400">
               {e.texto}
@@ -34,7 +35,7 @@ export default async function Encabezado() {
           ))}
         </nav>
 
-        <div className="hidden items-center gap-3 md:flex">
+        <div className="hidden items-center gap-3 lg:flex">
           {esAdmin && (
             <Link href="/admin" className="btn-fuego !py-1.5 !text-base">
               <ShieldCheck size={18} /> Panel
@@ -42,6 +43,7 @@ export default async function Encabezado() {
           )}
           {user ? (
             <div className="flex items-center gap-3">
+              <Link href="/mis-peleadores" className="text-neutral-400 hover:text-fuego-400" title="Mis peleadores" aria-label="Mis peleadores"><Heart size={20} /></Link>
               <span className="flex items-center gap-1.5 text-sm text-neutral-400">
                 <User size={16} /> {perfil?.nombre ?? user.email}
               </span>

@@ -145,6 +145,15 @@ create policy "imagenes admin actualiza" on storage.objects for update using (bu
 drop policy if exists "imagenes admin borra" on storage.objects;
 create policy "imagenes admin borra" on storage.objects for delete using (bucket_id = 'imagenes' and public.is_admin());
 
+-- ---------- 7. PERMISOS PARA LA PÁGINA ---------------------------------
+grant usage on schema public to anon, authenticated;
+grant select on public.peleadores, public.eventos, public.peleas to anon, authenticated;
+grant insert, update, delete on public.peleadores, public.eventos, public.peleas to authenticated;
+grant select, update on public.profiles to authenticated;
+grant execute on function public.is_admin() to anon, authenticated;
+
+-- Después de este archivo ejecuta también: supabase/migracion-2-fans.sql
+
 -- =====================================================================
 --  CONVERTIR TU CUENTA EN ADMINISTRADOR
 --  1) Regístrate en la app con tu correo.

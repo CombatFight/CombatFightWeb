@@ -22,7 +22,7 @@ function Lado({ p, pelea, alinear }: { p: Peleador; pelea: PeleaCompleta; alinea
   );
 }
 
-export default function FilaPelea({ pelea, destacada = false }: { pelea: PeleaCompleta; destacada?: boolean }) {
+export default function FilaPelea({ pelea, destacada = false, children }: { pelea: PeleaCompleta; destacada?: boolean; children?: React.ReactNode }) {
   return (
     <div className={`tarjeta p-4 md:p-5 ${destacada ? "border-fuego-600/70" : ""}`}>
       <div className="mb-3 flex flex-wrap items-center justify-center gap-2 text-center">
@@ -44,6 +44,7 @@ export default function FilaPelea({ pelea, destacada = false }: { pelea: PeleaCo
           {pelea.tiempo_final && <> · {pelea.tiempo_final}</>}
         </p>
       )}
+      {children}
     </div>
   );
 }

@@ -24,6 +24,9 @@ export default async function Inicio() {
   const orden = DIVISIONES.map((d) => d.id);
   const campeones = ((campeonesData ?? []) as Peleador[]).sort((a, b) => orden.indexOf(a.division) - orden.indexOf(b.division));
   const ultimas = await ultimasPeleas(supabase, campeones.map((c) => c.id));
+  const { data: { user } } = await supabase.auth.getUser();
+  const { data: misSeguidos } = user ? await supabase.from("seguidos").select("peleador_id").eq("user_id", user.id) : { data: null };
+  const seguidos = new Set((misSeguidos ?? []).map((x: { peleador_id: string }) => x.peleador_id));
 
   let estelar: PeleaCompleta | null = null;
   if (proximo) {
@@ -96,7 +99,7 @@ export default async function Inicio() {
         </TituloSeccion>
         {campeones.length ? (
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-            {campeones.map((c) => <TarjetaCampeon key={c.id} p={c} ultima={ultimas.get(c.id)} />)}
+            {campeones.map((c) => <TarjetaCampeon key={c.id} p={c} ultima={ultimas.get(c.id)} siguiendo={user ? seguidos.has(c.id) : null} />)}
           </div>
         ) : (
           <Vacio titulo="Aún no hay campeones" texto="Cuando el administrador marque a un peleador como campeón aparecerá aquí." />

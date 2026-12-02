@@ -6,7 +6,8 @@ Página web de **Combat Fight** hecha con **Next.js 15 + Supabase**.
 
 | Rol | Qué puede hacer |
 |---|---|
-| **Usuario** | Ver campeones, peleadores, perfiles, eventos, carteleras y rankings. |
+| **Visitante (sin cuenta)** | Ver todo: campeones, peleadores, perfiles, eventos, carteleras, rankings y pronósticos. |
+| **Usuario registrado** | Lo mismo + seguir peleadores ("Mis peleadores"), hacer pronósticos y competir en la tabla de líderes, y votar la pelea de la noche. |
 | **Administrador** | Todo lo anterior + subir/editar/eliminar peleadores (con foto), programar eventos, programar peleas, registrar resultados y dar o quitar el rol de admin a otros usuarios. |
 
 Cualquiera puede ver el contenido público. Quien se registra queda como **usuario**.
@@ -25,6 +26,7 @@ Cualquiera puede ver el contenido público. Quien se registra queda como **usuar
 ### 1. Crear el proyecto en Supabase
 1. Entra a https://supabase.com y crea un proyecto nuevo.
 2. Ve a **SQL Editor → New query**, pega todo el contenido de `supabase/schema.sql` y dale **Run**.
+   Luego, en otra pestaña, haz lo mismo con `supabase/migracion-2-fans.sql`.
    Esto crea las tablas, la seguridad (RLS), los roles y el bucket `imagenes` para las fotos.
 3. (Opcional, para pruebas) En **Authentication → Sign In / Providers → Email** puedes desactivar
    "Confirm email" para que las cuentas queden activas sin confirmar el correo.

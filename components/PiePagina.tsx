@@ -18,6 +18,7 @@ export default function PiePagina() {
             <li><Link href="/peleadores" className="hover:text-fuego-400">Peleadores</Link></li>
             <li><Link href="/eventos" className="hover:text-fuego-400">Eventos y cartelera</Link></li>
             <li><Link href="/rankings" className="hover:text-fuego-400">Rankings</Link></li>
+            <li><Link href="/pronosticos" className="hover:text-fuego-400">Pronósticos</Link></li>
           </ul>
         </div>
         <div>

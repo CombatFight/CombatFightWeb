@@ -2,12 +2,13 @@ import Link from "next/link";
 import { Crown } from "lucide-react";
 import FotoPeleador from "./FotoPeleador";
 import Redes from "./Redes";
+import BotonSeguir from "./BotonSeguir";
 import type { Peleador, PeleaCompleta } from "@/lib/tipos";
 import { divisionPorId } from "@/lib/divisiones";
 import { record } from "@/lib/utils";
 import { textoUltimaPelea } from "@/lib/consultas";
 
-export default function TarjetaCampeon({ p, ultima }: { p: Peleador; ultima?: PeleaCompleta }) {
+export default function TarjetaCampeon({ p, ultima, siguiendo = null }: { p: Peleador; ultima?: PeleaCompleta; siguiendo?: boolean | null }) {
   const div = divisionPorId(p.division);
   const u = textoUltimaPelea(ultima, p.id);
   return (
@@ -35,10 +36,11 @@ export default function TarjetaCampeon({ p, ultima }: { p: Peleador; ultima?: Pe
             <p className="text-neutral-300"><span className={u.res === "Victoria" ? "text-green-400" : u.res === "Derrota" ? "text-red-400" : "text-neutral-300"}>{u.res}</span> vs {u.rival}{u.metodo ? ` · ${u.metodo}` : ""}</p>
           ) : <p className="text-neutral-500">Sin registro</p>}
         </div>
-        <div className="mt-auto flex items-center justify-between border-t border-carbon-700/70 pt-3">
-          <Link href={`/peleadores/${p.id}`} className="font-display text-lg uppercase tracking-wider text-fuego-400 hover:text-fuego-300">Ver perfil →</Link>
+        <div className="mt-auto flex items-center justify-between gap-2 border-t border-carbon-700/70 pt-3">
+          <BotonSeguir peleadorId={p.id} siguiendo={siguiendo} />
           <Redes instagram={p.instagram} twitter={p.twitter} facebook={p.facebook} />
         </div>
+        <Link href={`/peleadores/${p.id}`} className="-mt-1 font-display text-lg uppercase tracking-wider text-fuego-400 hover:text-fuego-300">Ver perfil →</Link>
       </div>
     </article>
   );
